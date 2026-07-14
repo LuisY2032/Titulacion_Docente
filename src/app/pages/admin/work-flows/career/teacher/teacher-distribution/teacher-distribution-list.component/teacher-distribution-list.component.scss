@@ -1,0 +1,150 @@
+.cards-container{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(330px,1fr));
+
+    gap:1.5rem;
+
+}
+
+.teacher-card{
+
+    background:var(--surface-card);
+
+    border-radius:14px;
+
+    border:1px solid var(--surface-border);
+
+    overflow:hidden;
+
+    display:flex;
+
+    flex-direction:column;
+
+    transition:.25s;
+
+}
+
+.teacher-card:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:0 10px 20px rgba(0,0,0,.08);
+
+}
+
+.card-header{
+
+    background:var(--primary-color);
+
+    color:white;
+
+    padding:1rem;
+
+}
+
+.card-header h3{
+
+    margin:0;
+
+    font-size:1rem;
+
+    line-height:1.4;
+
+}
+
+.card-header span{
+
+    opacity:.85;
+
+    font-size:.85rem;
+
+}
+
+.card-body{
+
+    padding:1rem;
+
+}
+
+.row{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:.8rem;
+
+    color:var(--text-color);
+
+}
+
+.tags{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:.5rem;
+
+    margin-top:1rem;
+
+}
+
+.card-footer{
+
+    padding:1rem;
+
+}
+
+.card-footer .p-button{
+
+    width:100%;
+
+}
+.yec-header-icon {
+    background: rgba(245, 158, 11, 0.15); /* Fondo naranja translúcido */
+    color: #f59e0b; /* Color naranja de PrimeNG que hace juego con tus tarjetas */
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+}
+
+/* Contenedor estilo Píldora para el dropdown */
+.period-selector-container {
+    display: flex;
+    align-items: center;
+    background: var(--surface-ground);
+    padding: 0.25rem 0.5rem 0.25rem 1.25rem;
+    border-radius: 50px; /* Borde totalmente redondeado */
+    border: 1px solid var(--surface-border);
+    transition: box-shadow 0.2s;
+}
+
+.period-selector-container:hover {
+    box-shadow: 0 0 0 1px #f59e0b; /* Brillo naranja al pasar el mouse */
+}
+
+/* Forzamos al p-select de PrimeNG a ser transparente y no tener bordes */
+::ng-deep .period-selector-container .p-select {
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    min-width: 220px;
+}
+
+::ng-deep .period-selector-container .p-select:not(.p-disabled):hover {
+    border-color: transparent !important;
+}
+
+::ng-deep .period-selector-container .p-select-label {
+    font-weight: 600;
+    color: var(--text-color);
+}

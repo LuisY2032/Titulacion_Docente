@@ -1,0 +1,110 @@
+<p-toolbar styleClass="mb-5 border-none surface-card shadow-1" [style]="{'border-radius': '14px'}">
+  <div class="flex justify-content-between align-items-center w-full flex-wrap gap-3 p-2">
+
+    <!-- Lado Izquierdo: Logo y Título -->
+    <div class="flex align-items-center gap-3">
+      <!-- Contenedor del ícono -->
+      <div class="yec-header-icon">
+        <i class="pi pi-graduation-cap"></i>
+      </div>
+      <div>
+        <!-- Título más elegante y oscuro -->
+        <h2 class="m-0 text-900 font-bold text-2xl">Yavirac English Center</h2>
+        <span class="text-500 font-medium">Distribución Académica de Docentes</span>
+      </div>
+    </div>
+
+    <!-- Lado Derecho: Selector de Periodo estilo "Píldora" -->
+    <div class="period-selector-container">
+      <i class="pi pi-calendar text-500"></i>
+      <span class="text-500 font-medium mr-1 hidden sm:block">Periodo:</span>
+      <p-select [(ngModel)]="selectedSchoolPeriod" 
+                [options]="schoolPeriods()" 
+                optionLabel="name" 
+                dataKey="id"
+                placeholder="Seleccione el periodo">
+      </p-select>
+    </div>
+
+  </div>
+</p-toolbar>
+
+<div class="cards-container">
+
+  <div class="teacher-card" *ngFor="let teacherDistribution of teacherDistributions()">
+
+    <!-- ENCABEZADO: Muestra el nivel de Inglés y el Semestre -->
+    <div class="card-header">
+      <div class="flex justify-content-between align-items-center">
+        <!-- Ej: Inglés A1.1 -->
+        <h3>{{ teacherDistribution.subject.name }}</h3> 
+      </div>
+      <!-- Ej: Primer Semestre -->
+      <span class="mt-1 block">Semestre: {{ teacherDistribution.subject.academicPeriod.name }}</span> 
+    </div>
+
+    <div class="card-body">
+
+      <!-- CARRERA: Desarrollo de Software, Modas, etc. -->
+      <div class="row">
+        <span class="font-semibold">
+          <i [class]="PrimeIcons.BOOK" class="mr-2 text-primary"></i>
+          Carrera:
+        </span>
+        <span class="text-right">
+          {{ teacherDistribution.subject.curriculum.career.name }}
+        </span>
+      </div>
+
+      <!-- JORNADA Y PARALELO -->
+      <div class="row">
+        <span class="font-semibold">
+          <i [class]="PrimeIcons.CLOCK" class="mr-2 text-primary"></i>
+          Horario:
+        </span>
+        <span>
+          {{ teacherDistribution.workday.name }} - Paralelo "{{ teacherDistribution.parallel.name }}"
+        </span>
+      </div>
+
+      <!-- DOCENTE ASIGNADO -->
+      <div class="row">
+        <span class="font-semibold">
+          <i [class]="PrimeIcons.USER" class="mr-2 text-primary"></i>
+          Docente:
+        </span>
+        <span>
+          {{ mockTeacherInfo.name }} {{ mockTeacherInfo.lastname }}
+        </span>
+      </div>
+
+      <p-divider styleClass="my-2"></p-divider>
+
+      <!-- PERMISOS DE CALIFICACIÓN (Parciales) -->
+      <div class="flex flex-column mt-3">
+        <small class="text-color-secondary font-semibold mb-2">Estado de Calificaciones:</small>
+        <div class="tags">
+          <!-- Agregamos íconos de candado abierto/cerrado para indicar si el parcial está habilitado -->
+          <p-tag *ngFor="let permission of teacherDistribution.partialPermissions"
+                 [severity]="permission.enabled ? 'success' : 'danger'"
+                 [icon]="permission.enabled ? PrimeIcons.UNLOCK : PrimeIcons.LOCK"
+                 [value]="permission.partial?.name">
+          </p-tag>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="card-footer">
+      <!-- Botón más descriptivo para el ingreso de notas -->
+      <p-button 
+        label="Gestionar Calificaciones" 
+        [icon]="PrimeIcons.FILE_EDIT"
+        severity="primary"
+        (click)="redirectTeacherDistributionGrades(teacherDistribution)">
+      </p-button>
+    </div>
+
+  </div>
+
+</div>
